@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn C# on a Mac</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #17212b; background: #f5f7fa; }
+    body { margin: 0; }
+    main { width: min(54rem, calc(100% - 2rem)); margin: 2rem auto; background: #fff; padding: clamp(1rem, 4vw, 2.75rem); box-sizing: border-box; border: 1px solid #d9e0e8; border-radius: 1rem; }
+    h1, h2 { line-height: 1.2; }
+    h1 { margin-top: 0; font-size: clamp(2rem, 5vw, 3rem); }
+    h2 { margin-top: 2rem; }
+    p, li, td, th { line-height: 1.55; }
+    a { color: #124fa3; text-underline-offset: .16em; }
+    li + li { margin-top: .45rem; }
+    pre { overflow: auto; padding: .9rem 1rem; border-radius: .5rem; background: #edf2f8; font-size: .95rem; line-height: 1.5; }
+    code { font-family: ui-monospace, Menlo, Consolas, monospace; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { padding: .65rem .55rem; border-bottom: 1px solid #d9e0e8; text-align: left; vertical-align: top; }
+    thead { background: #edf2f8; }
+    tbody th { font-weight: 600; }
+    .module { display: block; }
+    .files { display: block; font-size: .94em; margin-top: .15rem; }
+    .table-wrap { overflow-x: auto; }
+    @media print { :root, main { background: #fff; } main { width: auto; margin: 0; padding: 0; border: none; } tr, pre { break-inside: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Learn C# on a Mac</h1>
+  <p>Start with Weeks 1–7 in order. You can do the console exercises on macOS, including Week 6’s class and testing work. Save Week 6’s Canvas section and the original Week 8 Windows Forms project for later.</p>
+
+  <h2>Set up your Mac</h2>
+  <ol>
+    <li>Check <strong>Apple menu → About This Mac</strong>. Install a supported .NET <strong>SDK</strong> for your macOS version. Pick Arm64 for Apple silicon or x64 for an Intel Mac. Run <code>dotnet --info</code> in Terminal to check the install. <a href="https://learn.microsoft.com/en-us/dotnet/core/install/macos">Microsoft’s macOS setup guide</a></li>
+    <li>Use VS Code to edit <code>Program.cs</code>. C# Dev Kit adds project and debugging tools. <a href="https://code.visualstudio.com/docs/csharp/get-started">C# in VS Code</a></li>
+    <li>Open worksheets and the reference in Word or Pages, and slides in PowerPoint or Keynote. <a href="https://support.apple.com/en-gb/105050">Opening Office files with Apple’s apps</a></li>
+  </ol>
+
+  <h2>Run your first exercise</h2>
+  <p>Open Terminal and create a console project inside a folder for your practice code.</p>
+  <pre><code>mkdir -p ~/CSharpPractice
+cd ~/CSharpPractice
+dotnet new console -o Week01-Greeting
+cd Week01-Greeting
+dotnet run</code></pre>
+  <p>You should see <code>Hello, World!</code>. Open the <code>Week01-Greeting</code> folder in VS Code, replace the contents of <code>Program.cs</code> with the code below and run <code>dotnet run</code> again.</p>
+  <pre><code>Console.Write("What is your name? ");
+string? name = Console.ReadLine();
+Console.WriteLine($"Hi {name}!");</code></pre>
+  <p>Use a new console project for each exercise you want to keep. If you get stuck on syntax, check the corresponding section in the <a href="00 Reference/Programming Reference.docx">Programming Reference</a>.</p>
+
+  <h2>Study order</h2>
+  <p>Read the slides where provided, then try the worksheet’s warm-ups and essential tasks. Open the original answers in the <strong>Solutions</strong> subfolder when you want to compare approaches.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Weekly exercises and macOS notes">
+    <table>
+      <thead><tr><th scope="col">Module</th><th scope="col">What to do on macOS</th></tr></thead>
+      <tbody>
+        <tr>
+          <th scope="row"><span class="module">01 · Console I/O, variables and classes</span><span class="files"><a href="01 Console I-O, Variables and Classes/01 - Worksheet - Console IO, Variables, Classes.docx">Worksheet</a></span></th>
+          <td>Start with the greeting and number exercises, then make a <code>Person</code> class. The worksheet and reference cover this week.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">02 · Operators and selection</span><span class="files"><a href="02 Operators and Selection/02 - Slides - Operators and Selection.pptx">Slides</a> · <a href="02 Operators and Selection/02 - Worksheet - Operators and Selection.docx">Worksheet</a></span></th>
+          <td>Do the arithmetic, <code>if</code> and <code>switch</code> exercises. Treat the hard-coded login example as a comparison exercise and use dummy credentials.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">03 · Functions, return values and parameters</span><span class="files"><a href="03 Functions, Return and Parameters/03 - Slides - Functions, Return, Parameters.pptx">Slides</a> · <a href="03 Functions, Return and Parameters/03 - Worksheet - Functions, Return, Parameters.docx">Worksheet</a></span></th>
+          <td>Do the console exercises. Start with <code>ReadInt</code>, then pass a prompt into it and return the typed number.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">04 · For and while</span><span class="files"><a href="04 For and While/04 - Slides - For and While.pptx">Slides</a> · <a href="04 For and While/04 - Worksheet - For and While.docx">Worksheet</a></span></th>
+          <td>Do the loop exercises. The deadline printed in the worksheet is from the original course.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">05 · Collections and foreach</span><span class="files"><a href="05 Collections and foreach/05 - Slides - Collections and foreach.pptx">Slides</a> · <a href="05 Collections and foreach/05 - Worksheet - Collections and foreach.docx">Worksheet</a></span></th>
+          <td>Practise collecting values in a <code>List&lt;T&gt;</code> and processing them with <code>foreach</code>.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">06 · Class member functions and testing</span><span class="files"><a href="06 Class Member Functions and Testing/06 - Slides - Class Member Functions and Testing.pptx">Slides</a> · <a href="06 Class Member Functions and Testing/06 - Worksheet - Class Member Functions and Testing.docx">Worksheet</a></span></th>
+          <td>Do the classes and assertions in a console project. <code>Debug.Assert</code> is available in the default Debug build. Skip the <code>Canvas.cs</code> drawing sequence and resume at <strong>Tougher Tasks</strong>. Its image-export setup calls for Windows-specific <code>System.Drawing.Common</code>. <a href="https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/7.0/system-drawing">Microsoft’s compatibility note</a></td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">07 · File I/O</span><span class="files"><a href="07 File IO/07 - Slides - File IO.pptx">Slides</a> · <a href="07 File IO/07 - Worksheet - File IO.docx">Worksheet</a></span></th>
+          <td>Use the worksheet’s relative filenames, such as <code>numbers.txt</code>, and run from your project folder. For subfolders, use <code>Path.Combine</code>. Use disposable sample files for exercises that overwrite their input.</td>
+        </tr>
+        <tr>
+          <th scope="row"><span class="module">08 · GUIs and events</span><span class="files"><a href="08 GUIs - Windows Forms/08 - Slides - GUIs.pptx">Slides</a> · <a href="08 GUIs - Windows Forms/08 - Worksheet - Buttons, Labels, TextBoxes, and Events.docx">Worksheet</a></span></th>
+          <td>You can read the worksheet and study the event handlers. Running the supplied WinForms solution and using the drag-and-drop designer require Windows. The project targets .NET Framework 4.7.2. For a Mac-friendly take on the first warm-up, make the greeting in a browser with an HTML input, button and text output, and a JavaScript click handler. <a href="https://learn.microsoft.com/en-us/dotnet/desktop/winforms/overview/">Microsoft’s Windows Forms overview</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Using the old solutions</h2>
+  <p>The supplied <code>Solutions.cs</code> files for Weeks 01–05 and 07 all had compilation errors when built as whole files in fresh .NET console projects on Windows. Use an individual exercise block for reference and copy only the classes or helper methods it needs. Week 07’s chat example calls the class <code>T4</code> but gives its constructor and its startup call the name <code>T3</code>. Make the names agree if you try that example.</p>
+  <p>Week 06 has two copies of the same worksheet content. This pack includes the copy without “(1)” in the filename.</p>
+
+  <h2>A first project for cybersecurity</h2>
+  <p>After Week 7, write a console program that reads a made-up login log and counts failed attempts per account. Use Week 2’s conditions, Week 5’s collections, Week 6’s checks and Week 7’s file reading. Try empty lines, missing fields and a file with zero failures.</p>
+</main>
+</body>
+</html>
